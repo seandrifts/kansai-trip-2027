@@ -23,7 +23,14 @@ a{color:inherit}
 h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .wrap{max-width:1180px;margin:0 auto}
 .band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
-header.band{background:var(--band);color:#fff;padding-bottom:0}
+header.band{background:linear-gradient(128deg,var(--band) 55%,color-mix(in srgb,var(--band) 62%,var(--kobe)));color:#fff;padding-bottom:0;position:relative;overflow:hidden}
+header.band::after{content:"関西";position:absolute;right:-.08em;top:-.32em;font-size:clamp(150px,26vw,280px);font-weight:900;letter-spacing:-.05em;color:rgba(255,255,255,.055);pointer-events:none;line-height:1}
+header.band .wrap{position:relative;z-index:1}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--osaka) 65%,#fff);outline-offset:2px;border-radius:6px}
+.hint{display:none;margin-left:auto;font-weight:700;color:#fff}
+nav.jump a.active{background:var(--ink);color:var(--bg)}
+.quickbar{display:none}
+h2::before{content:"";display:block;width:46px;height:6px;border-radius:3px;margin-bottom:12px;background:linear-gradient(90deg,var(--osaka),var(--kyoto),var(--kobe))}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px}
 h1{font-size:clamp(34px,6vw,52px);font-weight:900}
 .sub{margin:10px 0 0;color:#c9d3f0;font-size:17px}
@@ -50,7 +57,7 @@ nav.jump .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);sc
 nav.jump a{flex:none;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;font-weight:500;min-height:40px;display:flex;align-items:center}
 nav.jump a:hover{background:var(--panel)}
 .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
-.ticket{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.ticket{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);box-shadow:0 10px 30px rgba(20,28,60,.07)}
 .leg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:18px 20px}
 .leg+.leg{border-top:2px dashed var(--line)}
 .leg .tag{grid-column:1/-1;display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
@@ -61,7 +68,7 @@ nav.jump a:hover{background:var(--panel)}
 .mid{text-align:center;font-size:13px;color:var(--mute);border-bottom:2px solid var(--line);padding-bottom:4px;white-space:nowrap}
 .time{font-variant-numeric:tabular-nums;font-weight:700;font-size:19px;white-space:nowrap}
 .note{font-size:14px;color:var(--mute);padding:12px 20px;background:var(--panel)}
-.hotel{border-radius:16px;background:var(--osaka);color:#fff;padding:20px;display:flex;flex-direction:column;gap:10px}
+.hotel{border-radius:16px;background:var(--osaka);color:#fff;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(20,28,60,.14)}
 :root[data-theme=dark] .hotel{color:#0d1630}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hotel{color:#0d1630}}
 .hotel h3{font-size:24px;font-weight:900}
@@ -71,8 +78,11 @@ nav.jump a:hover{background:var(--panel)}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;background:#fff;color:#1d3577;border:0;cursor:pointer;font-family:inherit}
 .btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
 h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin-bottom:18px}
-.day{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:20px 40px;padding-block:30px;border-top:1px solid var(--line)}
+.day{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:20px 40px;padding:26px;margin-bottom:18px;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:20px;background:var(--bg);box-shadow:0 8px 26px rgba(20,28,60,.05)}
+.day.today{outline:3px solid #ffd84d;outline-offset:2px}
+.todayBadge{display:inline-block;margin-left:8px;background:#ffd84d;color:#18191c;font-size:13px;font-weight:900;padding:2px 9px;border-radius:999px;vertical-align:middle}
 .dh{position:relative}
+.dh::after{content:attr(data-kanji);position:absolute;right:0;top:34px;font-size:104px;font-weight:900;line-height:1;color:var(--c);opacity:.09;pointer-events:none}
 @media(min-width:760px){.dh{position:sticky;top:76px;align-self:start}}
 .dnum{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;border:6px solid var(--c);font-weight:900;font-size:18px}
 .dh h3{font-size:30px;font-weight:900;margin-top:12px}
@@ -84,12 +94,19 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin-bottom:18px}
 .sched .t{font-weight:900;font-size:19px;font-variant-numeric:tabular-nums;color:var(--c);white-space:nowrap;line-height:1.4}
 .sched b{font-size:17px}
 .sched p{margin:2px 0 0;color:var(--mute);font-size:15px}
-.map{font-size:14px;font-weight:700;color:var(--c);text-decoration:none;white-space:nowrap;margin-left:6px}
-.map:hover{text-decoration:underline}
+.ititle{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.cat{font-size:12px;font-weight:700;color:var(--mute);background:var(--panel);border:1px solid var(--line);padding:1px 8px;border-radius:999px;white-space:nowrap}
+.map{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1.5px solid var(--c);border-radius:999px;font-size:14px;font-weight:700;color:var(--c);text-decoration:none;white-space:nowrap}
+.map:hover{background:var(--c);color:var(--bg)}
+.sched li.past{opacity:.5}
+.sched li.next{background:var(--panel);border-radius:12px;padding-inline:10px;margin-inline:-10px}
+.nextBadge{font-size:12px;font-weight:900;background:#ffd84d;color:#18191c;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.nextDay{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 16px;border-radius:999px;background:var(--panel);font-weight:700;text-decoration:none}
+.nextDay:hover{background:var(--line)}
 .tip{margin-top:10px;background:var(--panel);border-radius:10px;padding:12px 14px;font-size:15px}
 .tip b{color:var(--c)}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.card{background:var(--panel);border-radius:14px;padding:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
 .card h3{font-size:21px;font-weight:900;margin-bottom:10px}
 .card ul{margin:0;padding-left:1.1em}.card li{margin:5px 0}
 .card p{margin:6px 0}
@@ -98,6 +115,8 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin-bottom:18px}
 .bar{height:12px;border-radius:6px;background:var(--line);position:relative}
 .bar i{position:absolute;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--kobe),var(--kyoto))}
 .wxr span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wxscale{display:grid;grid-template-columns:3em minmax(0,1fr) 5.6em;gap:10px;font-size:12px;color:var(--mute);margin-top:4px}
+.wxscale div{display:flex;justify-content:space-between}
 .chk{list-style:none;padding:0;margin:0;columns:2 280px;column-gap:28px}
 .chk li{break-inside:avoid;margin:0}
 .chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;min-height:44px}
@@ -110,7 +129,20 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 td:first-child{color:var(--mute);width:40%}
 td.n{font-weight:700;white-space:nowrap}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr)}.count{text-align:left}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr);padding:18px}.count{text-align:left}
+html{scroll-padding-top:122px}
+.route{mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.hint{display:inline}
+.dh{position:sticky;top:57px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);padding:10px 2px;border-bottom:1px solid var(--line)}
+.dh::after{display:none}
+.dnum{width:40px;height:40px;border-width:5px;font-size:16px}
+.dh h3{font-size:22px;margin-top:0}
+.dh p{margin:0;width:100%;order:4}
+.dh .area{margin-top:0}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.quickbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:6;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.quickbar a{display:flex;align-items:center;justify-content:center;min-height:56px;font-weight:700;text-decoration:none}
+.quickbar a.active{color:var(--osaka);box-shadow:inset 0 3px 0 var(--osaka)}}
 @media(max-width:480px){.leg{gap:6px 10px;padding:16px}.sched li{grid-template-columns:3.6em minmax(0,1fr);gap:10px}.sched .t{font-size:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.no{transition:none}}
 </style>
@@ -134,6 +166,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 
       <span style="--c:var(--kobe)"><i></i>神戶</span>
       <span style="--c:var(--move)"><i></i>飛機移動</span>
+      <span class="hint">左右滑看八天 →</span>
     </div>
   </div>
 </header>
@@ -169,7 +202,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
         <dt>退房</dt><dd>2/2（二）11:00 前</dd>
         <dt>地址</dt><dd>大阪市西區千代崎 2 丁目 22-22</dd>
         <dt>最近車站</dt><dd>地鐵 ドーム前千代崎站 步行約 4 分；阪神 ドーム前站也在旁邊</dd>
-        <dt>電話</dt><dd>+81 90-4301-7797</dd>
+        <dt>電話</dt><dd><a href="tel:+819043017797">+81 90-4301-7797</a></dd>
       </dl>
       <div class="btns">
         <a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Peak+Chiyozaki+Elite+Apartment+Hotel+%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8D%83%E4%BB%A3%E5%B4%8E2-22-22" target="_blank" rel="noopener">開地圖</a>
@@ -217,6 +250,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
     <div class="card">
       <h3>平均氣溫（約略值）</h3>
       <div class="wx" id="wx"></div>
+      <div class="wxscale"><span></span><div><span>-3°C</span><span>14°C</span></div><span></span></div>
       <p style="font-size:14px;color:var(--mute);margin-top:12px">參考歷年一月下旬到二月初的平均高低溫。京都盆地早晚會接近 0°C，偶爾飄雪。出發前一週再看日本氣象廳預報。</p>
     </div>
     <div class="card">
@@ -245,11 +279,11 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
   <div class="two">
     <div class="card">
       <table><tbody>
-        <tr><td>警察</td><td class="n">110</td></tr>
-        <tr><td>救護車、火警</td><td class="n">119</td></tr>
-        <tr><td>台北駐大阪經濟文化辦事處</td><td class="n">06-6227-8623</td></tr>
-        <tr><td>辦事處急難救助（真的緊急才打）</td><td class="n">090-8794-4568</td></tr>
-        <tr><td>飯店</td><td class="n">090-4301-7797</td></tr>
+        <tr><td>警察</td><td class="n"><a href="tel:110">110</a></td></tr>
+        <tr><td>救護車、火警</td><td class="n"><a href="tel:119">119</a></td></tr>
+        <tr><td>台北駐大阪經濟文化辦事處</td><td class="n"><a href="tel:+81662278623">06-6227-8623</a></td></tr>
+        <tr><td>辦事處急難救助（真的緊急才打）</td><td class="n"><a href="tel:+819087944568">090-8794-4568</a></td></tr>
+        <tr><td>飯店</td><td class="n"><a href="tel:+819043017797">090-4301-7797</a></td></tr>
       </tbody></table>
     </div>
     <div class="card">
@@ -265,6 +299,10 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
     </div>
   </div>
 </div></section>
+
+<nav class="quickbar" aria-label="快速前往">
+  <a href="#days">行程</a><a href="#booked">航班住宿</a><a href="#checklist">清單</a><a href="#help">緊急</a>
+</nav>
 
 <footer class="band"><div class="wrap">行程時間為建議安排，營業時間與票價出發前請再到官網確認。</div></footer>
 
@@ -284,7 +322,8 @@ const days=[
  {d:'1/27',w:'三',name:'大阪城・道頓堀',area:'osaka',sum:'大阪經典一日',items:[
   ['09:00','大阪城公園・天守閣','長堀鶴見綠地線 ドーム前千代崎 → 森之宮，免轉車約 15 分','大阪城天守閣'],
   ['12:00','黑門市場午餐','海鮮、和牛串、草莓大福，逛吃當午餐','黒門市場'],
-  ['14:00','心齋橋筋商店街','藥妝、服飾一路逛','心斎橋筋商店街'],
+  ['14:00','心齋橋筋商店街','由北往南逛，藥妝、服飾一路逛到南段','心斎橋筋商店街'],
+  ['16:15','Sanrio 心齋橋店','營業 11:30–20:00，心齋橋筋 2-3-25；逛完步行就到道頓堀','Sanrio 心斎橋店'],
   ['17:00','道頓堀','固力果跑跑人看板、章魚燒、大阪燒、串炸','道頓堀 グリコサイン'],
   ['20:00','回飯店','心齋橋搭長堀線 5 分鐘就到','']
  ],tip:'黑門市場下午不少攤位就收了，中午前去比較好。'},
@@ -297,16 +336,21 @@ const days=[
   ['17:00','Harborland umie','購物商場，看港口夜景與摩天輪','神戸ハーバーランド umie'],
   ['19:30','回大阪','Harborland 旁的高速神戸站搭阪神到神戸三宮，轉阪神直通車回ドーム前','高速神戸駅']
  ],tip:'平日的神戶比週末好排，神戶牛也比較好訂位。想泡湯的話，午餐後從三宮搭電車到<b>有馬溫泉</b>（約 30 到 40 分），用溫泉取代下午的南京町和港口。'},
- {d:'1/29',w:'五',name:'京都東山',area:'kyoto',sum:'千本鳥居、清水寺、祇園',items:[
-  ['07:00','出發','地鐵到淀屋橋，京阪特急到伏見稻荷站，約 1 小時','京阪 淀屋橋駅'],
-  ['08:00','伏見稻荷大社','8 點前到人最少；千本鳥居走到四ツ辻展望點，來回約 1 到 1.5 小時','伏見稲荷大社'],
-  ['11:00','京阪 → 清水五条','步行上清水坂，路上吃午餐','清水五条駅'],
-  ['13:00','清水寺','清水舞台看京都市景','清水寺'],
-  ['14:30','二年坂・三年坂・八坂の塔','石板坡道老街，拍照重點','二年坂'],
-  ['16:00','八坂神社 → 花見小路','祇園傍晚最有氣氛','花見小路通'],
-  ['18:00','先斗町晚餐','鴨川旁的窄巷，餐廳多','先斗町'],
-  ['20:00','回大阪','京阪 祇園四条 → 淀屋橋','祇園四条駅']
- ],tip:'伏見稻荷 24 小時開放，越早越好拍。京都公車常客滿，多用電車加步行。'},
+ {d:'1/29',w:'五',name:'京都御所・東山',area:'kyoto',sum:'買皇居錢包、清水寺、傍晚千本鳥居',items:[
+  ['07:10','出發前往京都御所','長堀線到心齋橋轉御堂筋線到梅田，JR 大阪 → 京都（新快速約 29 分），地鐵烏丸線京都 → 今出川，步行約 6 分到清所門','今出川駅'],
+  ['08:50','清所門排隊','9:00 開門，入場免費、免預約；要手荷物檢查，不能帶大型行李','京都御所 清所門'],
+  ['09:00','京都御所・買皇居錢包','進門先去參觀者休所商店買菊花御紋錢包，只收現金、可能限購或暫停販售；買完再慢慢逛御所','京都御所 参観者休所'],
+  ['09:50','計程車到清水寺','約 15 分、約 2,000 円，兩人分攤比公車轉乘省時',''],
+  ['10:15','清水寺','清水舞台看京都市景，午前人潮比午後少','清水寺'],
+  ['11:30','二年坂・三年坂・八坂の塔','石板坡道老街，路上吃午餐，拍照重點','二年坂'],
+  ['13:30','八坂神社','','八坂神社'],
+  ['14:30','花見小路・祇園散步','找間店下午茶休息，傍晚前往伏見','花見小路通'],
+  ['15:45','京阪 祇園四条 → 伏見稻荷','搭往淀屋橋方向的普通或準急（特急不停伏見稻荷站），約 10 分，下車步行約 5 分','京阪 伏見稲荷駅'],
+  ['16:15','伏見稻荷大社','傍晚千本鳥居，走到奧社就折返，不爬四ツ辻；24 小時開放，天黑前下山','伏見稲荷大社'],
+  ['17:45','京阪回祇園四条','搭往出町柳方向','祇園四条駅'],
+  ['18:15','先斗町晚餐','鴨川旁的窄巷，餐廳多','先斗町'],
+  ['20:00','回大阪','京阪 祇園四条 → 淀屋橋，再轉地鐵回飯店','祇園四条駅']
+ ],tip:'錢包販售狀況不穩定，出發前一週先打電話到宮内庁京都事務所（075-211-1215）確認，並備現金；若當天沒賣，御所本身也值得逛，不要影響後面行程。伏見稻荷傍晚只走下段，天黑後石階濕滑，開手機手電筒慢慢走。'},
  {d:'1/30',w:'六',name:'天王寺・新世界',area:'osaka',sum:'個人行程・妹妹去看演唱會',items:[
   ['09:30','四天王寺','日本最古老的官寺之一；地鐵到四天王寺前夕陽ケ丘站','四天王寺'],
   ['11:30','新世界・通天閣','昭和懷舊街區，可以上通天閣看看','通天閣'],
@@ -355,16 +399,32 @@ const isTripYear=now.getFullYear()===2027;
 
 document.getElementById('stops').innerHTML=days.map((x,i)=>{
  const c=C[x.area],today=isTripYear&&x.d===todayKey;
- return `<a class="stop${today?' today':''}" href="#d${i+1}" style="--c:${c};--c2:${c}"><span class="no"><span>${i+1}<small>Day</small></span></span><span class="sn">${esc(x.name)}</span><span class="sd">${x.d}（${x.w}）</span></a>`;
+ return `<a class="stop${today?' today':''}" href="#d${i+1}" aria-label="Day ${i+1} ${esc(x.name)} ${x.d}" style="--c:${c};--c2:${c}"><span class="no"><span>${i+1}<small>Day</small></span></span><span class="sn">${esc(x.name)}</span><span class="sd">${x.d}（${x.w}）</span></a>`;
 }).join('');
+
+const catOf=t=>/入住|退房|整理行李|寄放|報到|退稅|排隊/.test(t)?'準備'
+ :/午餐|晚餐|早餐|串炸|神戶牛|南京町|道頓堀/.test(t)?'吃'
+ :/商店街|採買|逛街|美國村|道具屋筋|umie|Harborland|Sanrio|錢包/.test(t)?'買'
+ :/起飛|抵達|出發|rapi:t|阪神|京阪|計程車|南海|回大阪|回飯店/.test(t)?'交通':'景點';
 
 document.getElementById('dayList').innerHTML=days.map((x,i)=>{
  const c=C[x.area];
  const areaName={osaka:'大阪',kyoto:'京都',himeji:'姬路',kobe:'神戶',move:'移動日'}[x.area];
- return `<article class="day" id="d${i+1}" style="--c:${c}">
-  <div class="dh"><span class="dnum">${i+1}</span><h3>${esc(x.name)}</h3><p>${x.d}（${x.w}）· ${esc(x.sum)}</p><span class="area">${areaName}</span></div>
-  <div><ol class="sched">${x.items.map(([t,title,note,q])=>`<li><span class="t">${esc(t)}</span><div><b>${esc(title)}</b>${q?`<a class="map" href="${M+encodeURIComponent(q)}" target="_blank" rel="noopener">地圖</a>`:''}${note?`<p>${esc(note)}</p>`:''}</div></li>`).join('')}</ol>
-  ${x.tip?`<div class="tip">${x.tip}</div>`:''}</div>
+ const kanji={osaka:'大阪',kyoto:'京都',himeji:'姫路',kobe:'神戸',move:'移動'}[x.area];
+ const isToday=isTripYear&&x.d===todayKey;
+ const nowHM=pad(now.getHours())+':'+pad(now.getMinutes());
+ const nextIdx=isToday?x.items.findIndex(([t])=>t>nowHM):-1;
+ const rows=x.items.map(([t,title,note,q],j)=>{
+  const cls=isToday?(j===nextIdx?' class="next"':(t<=nowHM?' class="past"':'')):'';
+  return `<li${cls}><span class="t">${esc(t)}</span><div><div class="ititle"><b>${esc(title)}</b><span class="cat">${catOf(title)}</span>${j===nextIdx?'<span class="nextBadge">接下來</span>':''}${q?`<a class="map" href="${M+encodeURIComponent(q)}" target="_blank" rel="noopener" aria-label="在地圖開啟 ${esc(title)}">地圖 ↗</a>`:''}</div>${note?`<p>${esc(note)}</p>`:''}</div></li>`;
+ }).join('');
+ const next=i<days.length-1
+  ?`<a class="nextDay" href="#d${i+2}">下一天 Day ${i+2}：${esc(days[i+1].name)} ↓</a>`
+  :`<a class="nextDay" href="#booked">回到航班住宿 ↑</a>`;
+ return `<article class="day${isToday?' today':''}" id="d${i+1}" style="--c:${c}">
+  <div class="dh" data-kanji="${kanji}"><span class="dnum">${i+1}</span><h3>${esc(x.name)}${isToday?'<span class="todayBadge">今天</span>':''}</h3><p>${x.d}（${x.w}）· ${esc(x.sum)}</p><span class="area">${areaName}</span></div>
+  <div><ol class="sched">${rows}</ol>
+  ${x.tip?`<div class="tip">${x.tip}</div>`:''}${next}</div>
  </article>`;
 }).join('');
 
@@ -384,7 +444,7 @@ const lo=-3,hi=14,sc=v=>(v-lo)/(hi-lo)*100;
 document.getElementById('wx').innerHTML=wx.map(([n,a,b])=>`<div class="wxr"><span>${n}</span><span class="bar"><i style="left:${sc(a)}%;width:${sc(b)-sc(a)}%"></i></span><span>${a}° 到 ${b}°C</span></div>`).join('');
 
 /* 清單 */
-const items=['護照（效期涵蓋整趟旅程）','Visit Japan Web 填寫完成並截圖 QR Code','亞航托運行李額度確認／加購','旅平險、不便險','日本上網：eSIM 或網卡','手機錢包加 ICOCA／Suica 並儲值','日圓現金（小店、神社多半只收現金）','信用卡兩張','神戶牛午餐訂位（1/28）','妹妹的演唱會門票（1/30–31）','購物收據留好（機場退稅用）','飯店入住指示截圖（Booking 的入住說明）','行動電源（放手提）','保暖衣物、手套、毛帽','好走的鞋','常備藥、暖暖包','充電線、延長線'];
+const items=['護照（效期涵蓋整趟旅程）','Visit Japan Web 填寫完成並截圖 QR Code','亞航托運行李額度確認／加購','旅平險、不便險','日本上網：eSIM 或網卡','手機錢包加 ICOCA／Suica 並儲值','日圓現金（小店、神社多半只收現金）','信用卡兩張','神戶牛午餐訂位（1/28）','京都御所錢包：出發前一週打 075-211-1215 確認販售狀況，備現金（1/29）','妹妹的演唱會門票（1/30–31）','購物收據留好（機場退稅用）','飯店入住指示截圖（Booking 的入住說明）','行動電源（放手提）','保暖衣物、手套、毛帽','好走的鞋','常備藥、暖暖包','充電線、延長線'];
 const KEY='kansai27-chk';
 let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const chk=document.getElementById('chk');
@@ -392,7 +452,7 @@ const render=()=>{
  chk.innerHTML=items.map((t,i)=>`<li><label><input type="checkbox" id="c${i}" ${st[i]?'checked':''}><span>${esc(t)}</span></label></li>`).join('');
  upd();
 };
-const upd=()=>{const n=items.filter((_,i)=>st[i]).length;document.getElementById('progTxt').textContent=`${n} / ${items.length}`;document.getElementById('progBar').style.width=(n/items.length*100)+'%'};
+const upd=()=>{const n=items.filter((_,i)=>st[i]).length;document.getElementById('progTxt').textContent=`${n} / ${items.length}（${Math.round(n/items.length*100)}%）`;document.getElementById('progBar').style.width=(n/items.length*100)+'%'};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 chk.addEventListener('change',e=>{const i=+e.target.id.slice(1);st[i]=e.target.checked;save();upd()});
 document.getElementById('resetChk').addEventListener('click',()=>{st={};save();render()});
@@ -405,6 +465,13 @@ document.getElementById('copyAddr').addEventListener('click',async e=>{
  try{await navigator.clipboard.writeText(addr);b.textContent='已複製'}catch(err){b.textContent=addr}
  setTimeout(()=>{b.textContent='複製日文地址'},2500);
 });
+
+/* 章節導覽高亮目前位置 */
+const spyLinks=[...document.querySelectorAll('nav.jump a,.quickbar a')];
+const spy=new IntersectionObserver(es=>{
+ es.forEach(e=>{if(e.isIntersecting)spyLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))});
+},{rootMargin:'-35% 0px -55% 0px'});
+['booked','days','transport','weather','checklist','help'].forEach(id=>spy.observe(document.getElementById(id)));
 }
 </script>
 </body>
